@@ -1,0 +1,123 @@
+/* 1. Use a more-intuitive box-sizing model */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+* {
+  margin: 0;
+}
+
+/* 3. Enable keyword animations */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
+  }
+}
+
+body {
+  /* 4. Add accessible line-height */
+  line-height: 1.5;
+  /* 5. Improve text rendering */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 6. Improve media defaults */
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input, button, textarea, select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p, h1, h2, h3, h4, h5, h6 {
+  overflow-wrap: break-word;
+}
+
+/* 9. Improve line wrapping */
+p {
+  text-wrap: pretty;
+}
+h1, h2, h3, h4, h5, h6 {
+  text-wrap: balance;
+}
+
+/*
+  10. Create a root stacking context
+*/
+#root, #__next {
+  isolation: isolate;
+}
+body{
+    width: 100vw;
+    height: 100vh;
+}
+
+.container{
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    position: absolute;
+    width: 90vw;
+    height: 90vh;
+    border: 2px solid black;
+    color: red;
+    background-color: pink;
+    perspective: 600px;
+    overflow: hidden;
+    transform-style: preserve-3d;
+}
+
+.container .world{
+    position: absolute;
+    width: 700%;
+    height: inherit;
+    /* background-color: #C0FFFF; */
+    background: linear-gradient(to right, blue, red, green, rgb(92, 15, 28), black, white, rgb(74, 149, 80), blue, red, green, blue, red, green);
+    
+    /* left: -1000px; */
+}
+
+.container .square1{
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background-color: red;
+    transform: translate(-50%, -50%) rotateY(0);
+    top: 400px;
+    left: 400px;
+}
+
+
+/* .container .world .square1{
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background-color: #FF0000;
+    transform: translate(-50%, -50%), rotateY(30deg);
+    top: 400px;
+    height: 400px;
+} */
+
+
+/* 
+.container{
+    display: relative;
+    background-color: red;
+    height: 100vh;
+}
+
+.container .cube{
+    position: absolute;
+    left: 200px;
+    top: 200px;
+    background-color: blue;
+    width: 100px;
+    height: 100px;
+    transform-style: preserve-3d;
+    transform: translateX(30%);
+} */
