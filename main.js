@@ -1,62 +1,74 @@
-const cube = document.querySelector(".container .square1");
-const world = document.querySelector(".container .world");
-cube.style.backgroundColor = "green";
+function player(x, y, z, rx, ry) {
+  this.x = x;
+  this.y = y;
+  this.z = z;
+  this.rx = rx;
+  this.ry = ry;
+}
 
-let cubeDirection = { x: 101, y: 400 };
-let worldDirectionX = 0;
+//variables for movement
+let PressLeft = 0;
+let PressRight = 0;
+let PressForward = 0;
+let PressBack = 0;
+let PressUp = 0;
 
-let currentKey = null;
-
-const handleKeyDown = (e) => {
-  if (e.key == "w") {
-    currentKey = "W";
-  } else if (e.key == "a") {
-    currentKey = "A";
-  } else if (e.key == "s") {
-    currentKey = "S";
-  } else if (e.key == "d") {
-    currentKey = "D";
-  } else if (e.key == " ") {
-    currentKey = "SPACE";
+//if the key is pressed
+document.addEventListener("keydown", (event) => {
+  if (event.key == "w") {
+    PressForward = 1;
   }
-  console.log(currentKey);
-};
-
-const handleKeyUp = () => {
-  currentKey = null;
-  console.log(currentKey);
-};
-
-window.addEventListener("keydown", (e) => handleKeyDown(e));
-window.addEventListener("keyup", (e) => handleKeyUp(e));
-
-const playerMove = () => {
-  if (cubeDirection.x <= window.innerWidth / 2 && currentKey == "D") {
-    cubeDirection.x += 10;
-  } else if (cubeDirection.x > window.innerWidth / 2 && currentKey == "D") {
-    worldDirectionX -= 10;
-    console.log("world -");
+  if (event.key == "s") {
+    PressBack = 1;
   }
-
-  if (cubeDirection.x >= 100 && currentKey == "A") {
-    cubeDirection.x -= 10;
-  } else if (
-    cubeDirection.x < 100 &&
-    currentKey == "A" &&
-    worldDirectionX <= 0
-  ) {
-    worldDirectionX += 10;
-    console.log("world + ");
+  if (event.key == "d") {
+    PressRight = 1;
   }
+  if (event.key == "a") {
+    PressLeft = 1;
+  }
+  if (event.key == " ") {
+    PressUp = 1;
+  }
+});
 
-  cube.style.left = cubeDirection.x + "px";
-  cube.style.top = cubeDirection.y + "px";
-  world.style.left = worldDirectionX + "px";
-  console.log(cubeDirection.x);
-};
+//if the key is released
+document.addEventListener("keyup", (event) => {
+  if (event.key == "w") {
+    PressForward = 0;
+  }
+  if (event.key == "s") {
+    PressBack = 0;
+  }
+  if (event.key == "d") {
+    PressRight = 0;
+  }
+  if (event.key == "a") {
+    PressLeft = 0;
+  }
+  if (event.key == " ") {
+    PressUp = 0;
+  }
+});
 
-const gameLoop = () => {
-  playerMove();
-  requestAnimationFrame(gameLoop);
+const pawn = new player(0, 0, 0, 0, 0);
+const world = document.getElementById("world");
+
+const update = () => {
+  //count movement
+  dx = PressRight - PressLeft;
+  dz = PressBack - PressForward;
+  dy = PressUp;
+
+  //add movement to the coordinates
+  pawn.x = pawn.x + dx;
+  pawn.y = pawn.y + dy;
+  pawn.z = pawn.z + dz;
+
+  //change coordinates of the world
+  world.style.transform =
+    "translate3d(" + -pawn.x + "px," + -pawn.y + "px," + -pawn.z + "px)";
+
+  requestAnimationFrame(update);
 };
-gameLoop();
+update();
