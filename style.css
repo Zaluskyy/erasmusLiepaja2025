@@ -1,7 +1,7 @@
 body{
     width: 100%;
     height: 100%;
-
+    overflow: hidden;
 }
 
 #container {
@@ -15,6 +15,7 @@ body{
     height:90%;
     border:2px solid #000000;
     perspective: 600px;
+    overflow: hidden;
 }
 
 #world {
@@ -31,7 +32,16 @@ body{
     width: 200px;
     height: 200px;
     background-color: #FF0000;
-    transform: translate(-50%, -50%) rotateY(30deg);
+    transform: translate(-50%, -50%);
     top:400px;
     left:600px;
+}
+#square2 {
+    position: absolute;
+    width: 1000px;
+    height: 1000px;
+    background-color: blue;
+    top:50vh; 
+    left:50vh;
+    transform: translate(-50%, -50%) rotateX(90deg) translateZ(-100px);
 }
