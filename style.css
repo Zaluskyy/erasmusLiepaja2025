@@ -27,7 +27,14 @@ body{
     transform-style:preserve-3d;
 }
 
-#square1 {
+.square{
+    position: absolute;
+    /* transform: translate3d(100, 100, 100);
+    transform: translate(100, 100, 100); */
+
+}
+
+/* #square1 {
     position: absolute;
     width: 200px;
     height: 200px;
@@ -44,4 +51,4 @@ body{
     top:50vh; 
     left:50vh;
     transform: translate(-50%, -50%) rotateX(90deg) translateZ(-100px);
-}
+} */
