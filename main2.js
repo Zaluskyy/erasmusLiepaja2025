@@ -5,6 +5,8 @@ const GRAVITY = 1.2; // Przyspieszenie grawitacyjne (jak szybko gracz spada)
 const JUMP_VELOCITY = 20; // Prędkość początkowa skoku
 const GROUND_Y = 0;
 
+let mute = true;
+
 const startGameVoice = new Audio("./sound/startgame.mp3");
 const instructionVoice = new Audio("./sound/instruction.mp3");
 const backVoice = new Audio("./sound/back.mp3");
@@ -13,6 +15,31 @@ const forwardVoice = new Audio("./sound/forward.mp3");
 const jumpVoice = new Audio("./sound/jump.mp3");
 const leftVoice = new Audio("./sound/left.mp3");
 const rightVoice = new Audio("./sound/right.mp3");
+
+const voice = {
+  startGameVoice,
+  instructionVoice,
+  fastKurwaVoice,
+  forwardVoice,
+  backVoice,
+  leftVoice,
+  jumpVoice,
+  rightVoice,
+};
+
+const handleMute = () => {
+  console.log("mute function");
+  console.log(mute);
+  Object.values(voice).forEach((item) => {
+    if (mute) {
+      item.volume = 0;
+    } else {
+      item.volume = 1;
+    }
+  });
+  mute = mute ? false : true;
+};
+handleMute();
 
 forwardVoice.loop = true;
 backVoice.loop = true;
@@ -28,7 +55,6 @@ fastKurwaVoice.load();
 jumpVoice.load();
 leftVoice.load();
 rightVoice.load();
-
 forwardVoice.load();
 
 function Player(x, y, z, rx, ry) {
@@ -69,7 +95,7 @@ instruction.addEventListener("click", () => {
 menuBtn.addEventListener("click", () => {
   startGameVoice.currentTime = 0;
   console.log("sound");
-  startGameVoice.volume = 1;
+  // startGameVoice.volume = 1;
   startGameVoice.play();
   menu.style.display = "none";
   world.style.display = "block";
@@ -265,6 +291,10 @@ document.addEventListener("keyup", (event) => {
     pressedKey.shift = 0;
     fastKurwaVoice.pause();
     fastKurwaVoice.currentTime = 0;
+  }
+
+  if (event.key == "m" || event.key == "M") {
+    handleMute();
   }
 });
 
