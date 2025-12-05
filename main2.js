@@ -405,7 +405,7 @@ function update() {
 
   landscape.style.transform = `rotateY(${-pawn.ry}deg)`;
 
-  world.style.transform = `translateZ(${400}px)
+  world.style.transform = `translateZ(${600}px)
     rotateX(${-pawn.rx}deg)
     rotateY(${-pawn.ry}deg)
     translate3d(${-pawn.x}px, ${-pawn.y}px, ${-pawn.z}px)`;

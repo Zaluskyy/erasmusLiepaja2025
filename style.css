@@ -41,8 +41,35 @@ button {
     
 }
 
-#world {
+#visor{
+    position: absolute;
+    width: 100%;
+    height: 100%;
     z-index: 100;
+    top: 0;
+    left: 0;
+    /* background-color: blue; */
+    /* display: flex;
+    justify-content: center;
+    align-items: center; */
+}
+
+#visor div{
+    z-index: 105;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: red;
+    width: 2px;
+    height: 20px;
+}
+#visor div:nth-child(1){
+    transform: translate(-50%, -50%) rotateZ(90deg);
+}
+
+#world {
+    z-index: 50;
     position: absolute;
     /* get from #container */
     width: inherit;
@@ -61,6 +88,8 @@ button {
 }
 
 #menu{
+    z-index: 200;
+    position: absolute;
     width: 100%;
     height: 100%;
     display: flex;
