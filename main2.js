@@ -114,28 +114,35 @@ const zeroZ = -1000;
 const endZ = 1000;
 const centerZ = -50;
 
-const map = [
-  //walls
+const walls = [
   [0, 400, -1000, 0, 0, 0, 2000, 500, "image/wall.jpg"],
   [0, 400, 1000, 0, 0, 0, 2000, 500, "image/wall.jpg"],
   [1000, 400, 0, 0, 90, 0, 2000, 500, "image/wall.jpg"],
   [-1000, 400, 0, 0, 90, 0, 2000, 500, "image/wall.jpg"],
+];
 
-  //floor
-  [0, -100, 0, 90, 0, 0, 2000, 2000, "image/floor.jpg"],
+const floor = [[0, -100, 0, 90, 0, 0, 2000, 2000, "image/floor.jpg"]];
 
-  //door
+const door = [
   [centerWidth * 2 * 0.9, 400, -1000, 0, 0, 0, 236, 500, "image/door.jpg"],
+];
 
-  // [0, 400, 0, 0, 0, 0, 500, 500, "#3152adff"],
-  // [centerWidth, 400, 0, 0, 0, 0, 500, 500, "#3152adff"],
+const maze = [
   [centerX - 200, 400, 750, 0, 90, 0, 500, 500, "#3152adff"],
   [centerX - 450, 400, 500, 0, 0, 0, 500, 500, "#3152adff"],
   [zeroX + 470, 400, endZ - 380, 0, 90, 0, 250, 500, "#3152adff"],
 
   [centerX + 200, 400, 750, 0, 90, 0, 500, 500, "#991471ff"],
-  // [centerX - 500, 400, endZ, 0, 0, 0, 250, 500, "#3152adff"],
 ];
+
+const coins = [
+  // [zeroX + 200, 800, 0, 0, 0, 0, 60, 60, "#ffee00ff"],
+  [zeroX + 250, 600, 400, 0, 0, 0, 60, 60, "#ffee00ff", "circle"],
+  [600, 600, 0, 0, 0, 0, 60, 60, "#ffee00ff", "circle"],
+  [endX - 300, 600, 300, 0, 0, 0, 60, 60, "#ffee00ff", "circle"],
+];
+
+const map = [...walls, ...floor, ...door, ...maze, ...coins];
 
 map.forEach((item) => {
   // console.log(item);
@@ -157,6 +164,10 @@ const makeGround = () => {
                               `;
     square.style.width = `${item[6]}px`;
     square.style.height = `${item[7]}px`;
+    if (item[9] == "circle") {
+      square.style.borderRadius = "50%";
+      square.setAttribute("id", "circle");
+    }
     if (item[8].charAt(0) === "#") {
       //wtedy kolor\
       square.style.background = item[8];
@@ -185,6 +196,8 @@ const pressedKey = {
   shift: 0,
 };
 const mouse = { x: 0, y: 0 };
+
+const circle = document.querySelectorAll(".circle");
 
 document.addEventListener("keydown", (event) => {
   // --- Klawisze ruchu (Looping Voices) ---
@@ -353,9 +366,31 @@ document.addEventListener("mousemove", (event) => {
   mouse.x = event.movementX;
   mouse.y = event.movementY;
 });
+const itemCollectDetector = (coins) => {
+  coins.forEach((item, index) => {
+    // Obliczenie kwadratu odległości między graczem a monetą
+    let r_squared =
+      (item[0] - pawn.x) ** 2 +
+      (item[1] - pawn.y) ** 2 +
+      (item[2] - pawn.z) ** 2;
+
+    // Używamy większej tolerancji na zbieranie (r1)
+    let r1 = (item[6] * 1.5) ** 2; // Zwiększenie tolerancji kolizji
+
+    if (r_squared < r1) {
+      // ZMIANA: Używamy poprawnie sformułowanego ID: "coins0", "coins1", "coins2"...
+      const el = document.getElementById(`coins${index}`);
+
+      if (el) {
+        console.log(`Moneta ${index} zebrana!`);
+        el.remove(); // Usuń element DOM
+      }
+    }
+  });
+};
 
 const pawn = new Player(0, 0, 0, 0, 0);
-
+let circleAngle = 0;
 function update() {
   // console.log(pressedKey.shift);
 
@@ -402,6 +437,13 @@ function update() {
   // container.style.transform = `translate(-50%, -50%) rotateX(${
   //   pawn.rx
   // }deg) rotateY(${-pawn.ry}deg) `;
+
+  // circleAngle += 1;
+  // circle.forEach((item) => {
+  //   item.style.transform = `rotateY(${circleAngle}deg)`;
+  // });
+
+  itemCollectDetector(coins);
 
   landscape.style.transform = `rotateY(${-pawn.ry}deg)`;
 
